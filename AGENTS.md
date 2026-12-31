@@ -17,7 +17,17 @@ Go is pinned to Homebrew `go@1.26`; prefix Go commands with
 - `just test-lxd`: Go LXD suite inside a throwaway Multipass VM (~5–10 min).
 - `just lint`: pre-commit (golangci-lint, zizmor, codespell).
 - `just release-check` / `just release-snapshot`: validate GoReleaser config /
-  build an unpublished release into `dist/`. Releases publish on `v*` tags.
+  build an unpublished release into `dist/`.
+
+## Releases
+
+release-please owns versions, tags, `CHANGELOG.md`, and GitHub Release notes.
+Commits on `main` must be [Conventional Commits] (`feat:`, `fix:`, `feat!:`);
+squash-merge PRs so the PR title is the commit. Each push to `main` updates a
+`chore(main): release X.Y.Z` PR; merging it tags `vX.Y.Z`, creates the
+release, and runs GoReleaser to attach the source archive and checksums.
+Don't push `v*` tags by hand or edit `.release-please-manifest.json`; force a
+version with a `Release-As: X.Y.Z` commit footer.
 
 ## Rules
 
@@ -60,3 +70,4 @@ Go is pinned to Homebrew `go@1.26`; prefix Go commands with
 
 [gopy]: https://github.com/go-python/gopy
 [hostler-py]: https://github.com/MooseTheRebel/hostler-py
+[Conventional Commits]: https://www.conventionalcommits.org/

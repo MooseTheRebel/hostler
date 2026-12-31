@@ -115,6 +115,17 @@ installs Go 1.26, pre-commit, and GoReleaser.
 | `just release-check` | Validate `.goreleaser.yaml` |
 | `just release-snapshot` | Build a local, unpublished release into `dist/` |
 
+### Releasing
+
+Releases are automated with
+[release-please](https://github.com/googleapis/release-please). Write commits
+(or squash-merge PR titles) as [Conventional Commits](https://www.conventionalcommits.org/):
+`fix:` bumps the patch version, `feat:` the minor, and `feat!:` or a
+`BREAKING CHANGE:` footer the minor while below 1.0. release-please keeps a
+release PR open with the next version and changelog; merging it tags the
+release, publishes it on GitHub, and runs GoReleaser to attach the source
+archive and checksums.
+
 ### Testing LXD locally
 
 LXD does not run natively on macOS, so `just test-lxd` launches a disposable
