@@ -21,8 +21,8 @@ setup:
         exit 1
     fi
 
-    echo "==> Installing Go 1.26, pre-commit, just"
-    brew install go@1.26 pre-commit just
+    echo "==> Installing Go 1.26, pre-commit, just, goreleaser"
+    brew install go@1.26 pre-commit just goreleaser
 
     echo "Setup complete."
 
@@ -53,3 +53,11 @@ lint:
 
 # Run what CI runs locally: lint and unit tests
 ci: lint test-unit
+
+# Validate the GoReleaser config
+release-check:
+    goreleaser check
+
+# Build a local release into dist/ without publishing
+release-snapshot:
+    goreleaser release --snapshot --clean
