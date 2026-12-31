@@ -6,7 +6,8 @@
   "bootstrap-sha": "983e4c3690abd983e9b952c89090a3a3ebd61495",
   "packages": {
     ".": {
-      "changelog-path": "CHANGELOG.md"
+      "changelog-path": "CHANGELOG.md",
+      "initial-version": "0.1.0"
     }
   },
   "changelog-sections": [
