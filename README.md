@@ -103,7 +103,7 @@ fmt.Print(res.Stdout)
 ## Development
 
 Requires [just](https://github.com/casey/just) and Homebrew; `just setup`
-installs Go 1.26 and pre-commit.
+installs Go 1.26, pre-commit, and GoReleaser.
 
 | Recipe | Purpose |
 | --- | --- |
@@ -112,6 +112,8 @@ installs Go 1.26 and pre-commit.
 | `just test-lxd` | Run the LXD Go suite in a throwaway Multipass VM |
 | `just lint` | Run pre-commit (golangci-lint, codespell, zizmor) |
 | `just ci` | Lint and unit tests |
+| `just release-check` | Validate `.goreleaser.yaml` |
+| `just release-snapshot` | Build a local, unpublished release into `dist/` |
 
 ### Testing LXD locally
 

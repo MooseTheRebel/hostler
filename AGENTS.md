@@ -16,6 +16,8 @@ Go is pinned to Homebrew `go@1.26`; prefix Go commands with
 - `just test`: Go unit + integration tests; launches real Multipass VMs (minutes).
 - `just test-lxd`: Go LXD suite inside a throwaway Multipass VM (~5–10 min).
 - `just lint`: pre-commit (golangci-lint, zizmor, codespell).
+- `just release-check` / `just release-snapshot`: validate GoReleaser config /
+  build an unpublished release into `dist/`. Releases publish on `v*` tags.
 
 ## Rules
 
