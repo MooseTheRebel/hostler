@@ -1,0 +1,43 @@
+---
+name: E2E -- LXD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-lxd:
+    name: E2E Ubuntu (lxd)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.mod
+
+      - name: Setup LXD
+        uses: canonical/setup-lxd@8c6a87bfb56aa48f3fb9b830baa18562d8bfd4ee # v1
+        with:
+          channel: latest/edge
+
+      - name: Allow LXD bridge traffic
+        run: sudo iptables -P FORWARD ACCEPT
+
+      - name: Run Go e2e tests
+        env:
+          HOSTLER_REQUIRE_BACKEND: lxd
+        run: go test -timeout 45m -run LXD ./...

@@ -1,0 +1,38 @@
+{
+    "errors": [
+    ],
+    "info": {
+        "hostler-capture": {
+            "zone": {
+                "name": "zone1",
+                "available": true
+            },
+            "state": "Running",
+            "image_hash": "cf3b8472b84e7de37cdc2d2e9a9bf82b3edf0ab97113a1422eff048f26688e2f",
+            "image_release": "26.04 LTS",
+            "release": "Ubuntu 26.04.1 LTS",
+            "cpu_count": "1",
+            "snapshot_count": "0",
+            "load": [
+                1.65,
+                0.44,
+                0.15
+            ],
+            "disks": {
+                "sda1": {
+                    "used": "2738788864",
+                    "total": "5119532032"
+                }
+            },
+            "memory": {
+                "used": 337285120,
+                "total": 988897280
+            },
+            "ipv4": [
+                "192.168.252.30"
+            ],
+            "mounts": {
+            }
+        }
+    }
+}

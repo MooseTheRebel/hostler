@@ -1,0 +1,63 @@
+---
+name: E2E -- Multipass
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-multipass:
+    name: E2E Ubuntu (multipass)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.mod
+
+      - name: Install multipass
+        run: |
+          sudo snap install multipass
+          # multipassd can take a few seconds to finish initializing after
+          # snap install (e.g. writing its root cert); retry until ready.
+          # Root is the first client, so the daemon trusts it; root then sets
+          # a passphrase that the runner user authenticates with.
+          passphrase="$(openssl rand -hex 16)"
+          for i in $(seq 1 10); do
+            if sudo multipass set local.passphrase="$passphrase"; then
+              break
+            fi
+            echo "multipassd not ready yet, retrying in 3s... ($i/10)"
+            sleep 3
+          done
+          # Trusting the first client makes multipassd recreate its socket,
+          # now open to all users; retry until it is back.
+          for i in $(seq 1 10); do
+            if multipass authenticate "$passphrase"; then
+              multipass list
+              exit 0
+            fi
+            echo "multipass socket not ready yet, retrying in 3s... ($i/10)"
+            sleep 3
+          done
+          echo "multipass did not become ready in time" >&2
+          exit 1
+
+      - name: Run Go e2e tests
+        env:
+          HOSTLER_REQUIRE_BACKEND: multipass
+        run: go test -timeout 45m -run 'Multipass|LaunchNilOptions' ./...
